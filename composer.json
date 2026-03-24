@@ -1,0 +1,14 @@
+{
+    "name": "vector/test",
+    "autoload": {
+        "psr-4": {
+            "Vector\\Test\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Krishna"
+        }
+    ],
+    "require": {}
+}

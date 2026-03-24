@@ -1,6 +1,6 @@
 <?php
 include 'db.php';
-include_once("header.php");
+include_once("./header.php");
 ?>
 <div id="layoutSidenav">
     <?php include_once("sidebar.php"); ?>

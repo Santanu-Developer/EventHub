@@ -1,0 +1,59 @@
+body {
+    background-color:rgb(203, 226, 239);
+    padding: 40px 0;
+    overflow-x: hidden;
+    background-color: #f8f9fa;
+}
+
+.container {
+    padding-top: 0;
+    /* padding-bottom: 0;
+    background-color: white; */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 800px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    margin-top: 20px;
+    margin-bottom: 20px;
+     
+}
+
+.sticky-heading {
+    position: sticky;
+    top: 0;
+    background-color: white;
+    padding: 15px;
+    z-index: 1000;
+    margin-bottom: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+form .form-label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+textarea {
+  width: 100%; 
+  height: auto;
+  min-height: 100px; 
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+

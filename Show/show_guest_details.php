@@ -8,7 +8,7 @@
 <body>
 <?php
 include 'db.php';
-include_once("header.php");
+include_once("./header.php");
 ?>
 <div id="layoutSidenav">
     <?php include_once("sidebar.php"); ?>
@@ -53,7 +53,7 @@ include_once("header.php");
                                     echo "<td>" . htmlspecialchars($row["Email"]) . "</td>";
                                     echo "<td>
                                             <a href='edit_guest.php?Guest_Name=" . urlencode($row["Guest_Name"]) . "' class='btn btn-secondary'>Edit</a>
-                                            <a href='delete_guest.php?Guest_Name=" . urlencode($row["Guest_Name"]) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this guest?');\">Delete</a>
+                                            <a href='delete_guest_details.php?Guest_Name=" . urlencode($row["Guest_Name"]) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this guest?');\">Delete</a>
                                           </td>";
                                     echo "</tr>";
                                 }

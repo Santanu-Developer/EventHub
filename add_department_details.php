@@ -4,7 +4,7 @@ include_once("./Show/show_department_details.php");
 
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $deptName = $conn->real_escape_string($_POST['deptName']);
+    $deptName = $conn->real_escape_string($_POST['dept_name']);
     $hodName = $conn->real_escape_string($_POST['hodName']);
 
     $sql = "INSERT INTO Department(Department, HOD) VALUES ('$deptName', '$hod_name')";

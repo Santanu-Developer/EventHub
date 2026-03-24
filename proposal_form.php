@@ -1,316 +1,102 @@
 <?php
-include 'db.php'; // Database connection
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proposal Form</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <style>
-        body {
-            background-color:rgb(66, 156, 204);
-            padding: 40px 0;
-            overflow-x: hidden;
+include 'db.php';
+require_once 'helpers.php';
+include_once 'header.php';
+
+function fetch_options(mysqli $conn, string $sql, string $column): array
+{
+    $options = [];
+    $result = $conn->query($sql);
+    if ($result) {
+        while ($row = $result->fetch_assoc()) {
+            $options[] = $row[$column];
         }
-
-        .container {
-            padding-top: 0;
-            /* padding-bottom: 0;
-            background-color: white; */
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            padding: 20px;
-            margin: 0 auto;
-            max-width: 800px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-            margin-top: 20px;
-            margin-bottom: 20px;
-             
-        }
-
-        .sticky-heading {
-            position: sticky;
-            top: 0;
-            background-color: white;
-            padding: 15px;
-            z-index: 1000;
-            margin-bottom: 0;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        form .form-label {
-            font-weight: 500;
-            margin-bottom: 5px;
-        }
-
-        input, select, textarea {
-            margin-bottom: 15px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            padding: 10px;
-            font-size: 16px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        textarea {
-          width: 100%; 
-          height: auto;
-          min-height: 100px; 
-          padding: 10px;
-          border: 1px solid #ccc;
-          border-radius: 5px;
-          font-size: 16px;
-          resize: vertical;
-        }
-
-    </style>
-</head>
-<body>
-<div class="container mt-4">
-    <h2 class="mb-4 sticky-heading">Event Proposal</h2>
-    <form action="submit_proposal.php" method="POST">
-        <div class="row top">
-            <!-- Event Type -->
-            <div class="col-md-6">
-            <label for="eventType" class="form-label">Event Type</label>
-                    <select class="form-select" id="eventType" name="eventType" required>
-                    <option value="">Select Event</option>
-                    <?php
-                        $sql = "SELECT * FROM Event_Type";
-                        $result = $conn->query($sql);
-                        if ($result->num_rows > 0) {
-                            while ($row = $result->fetch_assoc()) {
-                                $event = $row["Event_Type"];
-                                echo "<option value=\"$event\">$event</option>";
-                            }
-                        }
-                    ?>
-                    </select>
-            </div>
-
-            <!-- Department -->
-            <div class="col-md-6">
-            <label for="dept" class="form-label">Department</label>
-                    <select class="form-select" id="dept" name="dept" required>
-                    <option value="">Select Event</option>
-                    <?php
-                        $sql = "SELECT * FROM Department";
-                        $result = $conn->query($sql);
-                        if ($result->num_rows > 0) {
-                            while ($row = $result->fetch_assoc()) {
-                                $dept = $row["Department"];
-                                echo "<option value=\"$dept\">$dept</option>";
-                            }
-                        }
-                    ?>
-                    </select>
-            </div>
-        </div>
-
-        <div class="row mt-3">
-            <div class="col-md-4">
-                <label class="form-label">Year</label>
-                <input type="text" name="year" pattern="\d{4}" title="Enter a valid 4-digit year" required>
-            </div>
-            <div class="col-md-4">
-                <label class="form-label">Session</label>
-                <select class="form-select" name="session" required>
-                    <option value="">Select Session</option>
-                    <option value="odd">Odd</option>
-                    <option value="even">Even</option>
-                </select>
-            </div>
-            <div class="col-md-4">
-                <label class="form-label">Date</label>
-                <input type="date"  name="date" required>
-            </div>
-        </div>
-
-        <div class="row mt-3">
-            <div class="col-md-6">
-                <label class="form-label">Time</label>
-                <input type="time"  name="time" required>
-            </div>
-            <div class="col-md-6">
-                <label class="form-label">Name</label>
-                <input type="text" name="name" required>
-            </div>
-        </div>
-
-        <!-- Group/Single Selection -->
-        <div class="mt-3">
-            <label class="form-label">Participation Type</label>
-            <select class="form-select" id="groupType" name="groupType" required>
-                <option value="">Select Participation Type</option>
-                <option value="single">Single</option>
-                <option value="group">Group</option>
-            </select>
-        </div>
-        <div class="mt-3" id="participantsDiv" style="display: none;">
-            <label class="form-label">Number of Participants</label>
-            <input type="number"  name="participants" min="1">
-        </div>
-
-        <!-- Location Selection -->
-        <div class="mt-3">
-            <label class="form-label">Location</label>
-            <select class="form-select" id="location" name="location" required>
-                <option value="">Select Location</option>
-                <option value="incampus">In Campus</option>
-                <option value="offcampus">Off Campus</option>
-            </select>
-        </div>
-
-        <!-- If In Campus -->
-        <div class="mt-3" id="incampusOptions" style="display: none;">
-            <label class="form-label">Select Location</label>
-            <select class="form-select" id="incampusType" name="incampusType">
-                <option value="">Select Room Or Ground</option>
-                <option value="room">Room</option>
-                <option value="ground">Ground</option>
-            </select>
-            
-        </div>
-        <!-- Room Selection -->
-        <div class="mt-3" id="roomSelect" style="display: none;">
-        <label for="room" class="form-label">Room</label>
-                    <select class="form-select" id="room" name="room" required>
-                    <option value="">Select Room</option>
-                    <?php
-                        $sql = "SELECT * FROM Room_Type";
-                        $result = $conn->query($sql);
-                        if ($result->num_rows > 0) {
-                            while ($row = $result->fetch_assoc()) {
-                                $room = $row["Room_Type"];
-                                echo "<option value=\"$room\">$room</option>";
-                            }
-                        }
-                    ?>
-                    </select>
-        </div>
-
-        <!-- Ground Selection -->
-        <div class="mt-3" id="groundSelect" style="display: none;">
-        <label for="ground" class="form-label">Ground</label>
-                    <select class="form-select" id="ground" name="ground" required>
-                    <option value="">Select Ground</option>
-                    <?php
-                        $sql = "SELECT * FROM Ground";
-                        $result = $conn->query($sql);
-                        if ($result->num_rows > 0) {
-                            while ($row = $result->fetch_assoc()) {
-                                $ground = $row["Ground_Name"];
-                                echo "<option value=\"$ground\">$ground</option>";
-                            }
-                        }
-                    ?>
-                    </select>
-        </div>
-
-        <!-- Off Campus Location Input -->
-        <div class="mt-3" id="offcampusInput" style="display: none;">
-            <label class="form-label">Enter Location</label>
-            <input type="text"  name="offcampusLocation">
-        </div>
-
-
-         <!-- Sponsor Selection -->
-         <div class="mt-3">
-            <label for="sponsor" class="form-label">Sponsor</label>
-            <select class="form-select" id="sponsor" name="sponsor" required>
-            <option value="">Select Sponsor</option>
-            <?php
-            $sql = "SELECT * FROM Sponsor_Amount";
-            $result = $conn->query($sql);
-            if ($result->num_rows > 0) {
-                while ($row = $result->fetch_assoc()) {
-                    $sponsor = $row["Sponsor_Name"];
-                    $amount = $row["Sponsor_Amount"];
-                    echo "<option value=\"$sponsor\" data-amount=\"$amount\">$sponsor</option>";
-                }
-            }
-            ?>
-            </select>
-         </div>
-
-        <div class="mt-3">
-            <label class="form-label">Sponsor Amount</label>
-            <input type="text"  id="sponsorAmount" name="sponsorAmount">
-        </div>
-
-        <div class="mt-3">
-            <label for="description">Description:</label>
-            <textarea  id="description" name="description" rows="4" cols="50" placeholder="Enter details here..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary mt-3 w-100" row="30" col="10">Submit</button>
-    </form>
-</div>
-
-<script>
-$(document).ready(function() {
-    // Group Type Change
-    $('#groupType').change(function() {
-        if ($(this).val() == 'group') {
-            $('#participantsDiv').show();
-        } else {
-            $('#participantsDiv').hide();
-        }
-    });
-
-    // Location Selection
-    $('#location').change(function() {
-        let loc = $(this).val();
-        if (loc == 'incampus') {
-            $('#incampusOptions').show();
-            $('#offcampusInput').hide();
-        } else {
-            $('#incampusOptions').hide();
-            $('#roomSelect').hide();
-            $('#groundSelect').hide();
-            $('#offcampusInput').show();
-        }
-    });
-    
-    // In Campus Type Selection
-    $('#incampusType').change(function() {
-        let type = $(this).val();
-        if (type == 'room') {
-            $('#roomSelect').show();
-            $('#groundSelect').hide();
-        } else if (type == 'ground') {
-            $('#groundSelect').show();
-            $('#roomSelect').hide();
-        } else {
-            $('#roomSelect').hide();
-            $('#groundSelect').hide();
-        }
-    });
-    
-    // Sponsor Selection Amount Auto-Fill
-    $('#sponsor').change(function() {
-    let amount = $(this).find(':selected').data('amount');
-    if (amount) {
-        $('#sponsorAmount').val(amount);
-    } else {
-        $('#sponsorAmount').val('');
     }
-    });
-});
-$(document).ready(function() {
-    $('input, select, textarea').on('focus', function() {
-        $('html, body').animate({
-            scrollTop: $(this).offset().top - 100  
-        }, 500);
-    });
-});
+    return $options;
+}
 
-
+$eventTypes = fetch_options($conn, 'SELECT Event_Type FROM Event_Type WHERE Status = "Active" ORDER BY Event_Type', 'Event_Type');
+$departments = fetch_options($conn, 'SELECT Department FROM Department ORDER BY Department', 'Department');
+$courses = fetch_options($conn, 'SELECT Course_Name FROM Courses WHERE Status = "Active" ORDER BY Course_Name', 'Course_Name');
+$rooms = fetch_options($conn, 'SELECT Room_No FROM Room ORDER BY Room_No', 'Room_No');
+$grounds = fetch_options($conn, 'SELECT Ground_Name FROM Ground WHERE Status = "Active" ORDER BY Ground_Name', 'Ground_Name');
+$sponsors = $conn->query('SELECT Sponsor_Name, Sponsor_Amount FROM Sponsor_Amount ORDER BY Sponsor_Name');
+$guests = $conn->query('SELECT Guest_Name, Payment FROM Guest_Payment ORDER BY Guest_Name');
+?>
+<div id="layoutSidenav">
+    <?php include_once 'sidebar.php'; ?>
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container py-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <h2 class="mb-1">Create Event Proposal</h2>
+                        <p class="text-muted mb-0">Save the proposal as a draft first, then send it to HOD or Dean from the proposal list.</p>
+                    </div>
+                    <a href="show_proposal_form.php" class="btn btn-outline-secondary">Back To Proposal List</a>
+                </div>
+                <form action="submit_proposal.php" method="POST" class="card shadow-sm p-4">
+                    <div class="row g-4">
+                        <div class="col-12"><h5>Event Details</h5></div>
+                        <div class="col-md-6"><label for="eventType" class="form-label">Event Type</label><select class="form-select" id="eventType" name="eventType" required><option value="">Select Event Type</option><?php foreach ($eventTypes as $eventType): ?><option value="<?= h($eventType) ?>"><?= h($eventType) ?></option><?php endforeach; ?></select></div>
+                        <div class="col-md-6"><label for="dept" class="form-label">Organization Department</label><select class="form-select" id="dept" name="dept" required><option value="">Select Department</option><?php foreach ($departments as $department): ?><option value="<?= h($department) ?>"><?= h($department) ?></option><?php endforeach; ?></select></div>
+                        <div class="col-12"><label for="name" class="form-label">Event Name</label><input type="text" id="name" class="form-control" name="name" required></div>
+                        <div class="col-12"><h5>Event Schedule</h5></div>
+                        <div class="col-md-3"><label for="eventYear" class="form-label">Event Year</label><select class="form-select" id="eventYear" name="eventYear" required><option value="">Select Year</option><?php $currentYear = (int) date('Y'); ?><?php for ($i = 0; $i < 10; $i++): ?><option value="<?= $currentYear + $i ?>"><?= $currentYear + $i ?></option><?php endfor; ?></select></div>
+                        <div class="col-md-3"><label for="session" class="form-label">Event Session</label><select class="form-select" id="session" name="session" required><option value="">Select Session</option><option value="odd">Odd</option><option value="even">Even</option></select></div>
+                        <div class="col-md-3"><label for="date" class="form-label">Event Date</label><input type="date" id="date" name="date" class="form-control" required></div>
+                        <div class="col-md-3"><label for="time" class="form-label">Event Time</label><input type="time" id="time" name="time" class="form-control" required></div>
+                        <div class="col-md-4"><label for="duration" class="form-label">Event Duration</label><input type="text" id="duration" name="duration" class="form-control" placeholder="e.g. 2 hours" required></div>
+                        <div class="col-12"><h5>Eligibility</h5></div>
+                        <div class="col-md-4"><label for="eligibleYears" class="form-label">Years</label><select id="eligibleYears" class="form-select" name="year[]" multiple size="4" required><option value="1st">1st Year</option><option value="2nd">2nd Year</option><option value="3rd">3rd Year</option><option value="4th">Final Year</option></select></div>
+                        <div class="col-md-4"><label for="eligibleCourses" class="form-label">Courses</label><select id="eligibleCourses" class="form-select" name="course[]" multiple size="4"><?php foreach ($courses as $course): ?><option value="<?= h($course) ?>"><?= h($course) ?></option><?php endforeach; ?></select></div>
+                        <div class="col-md-4"><label for="eligibleDepartments" class="form-label">Departments</label><select id="eligibleDepartments" class="form-select" name="departement[]" multiple size="4"><?php foreach ($departments as $department): ?><option value="<?= h($department) ?>"><?= h($department) ?></option><?php endforeach; ?></select></div>
+                        <div class="col-12"><h5>Participation Details</h5></div>
+                        <div class="col-md-4"><label for="groupType" class="form-label">Participation Type</label><select class="form-select" id="groupType" name="groupType" required><option value="">Select Type</option><option value="single">Single</option><option value="group">Group</option></select></div>
+                        <div class="col-md-4"><label for="capacity" class="form-label">Participants Capacity</label><input type="number" id="capacity" class="form-control" name="capacity" min="1" required></div>
+                        <div class="col-md-4" id="participantsDiv" hidden><label for="participants" class="form-label">Number In Each Group</label><input type="number" id="participants" class="form-control" name="participants" min="1"></div>
+                        <div class="col-12"><h5>Event Location</h5></div>
+                        <div class="col-md-4"><label for="location" class="form-label">Event Location</label><select class="form-select" id="location" name="location" required><option value="">Select Location</option><option value="incampus">In Campus</option><option value="offcampus">Off Campus</option></select></div>
+                        <div class="col-md-4" id="incampusOptions" hidden><label for="incampusType" class="form-label">In-Campus Type</label><select class="form-select" id="incampusType" name="incampusType"><option value="">Select Option</option><option value="room">Room</option><option value="ground">Ground</option></select></div>
+                        <div class="col-md-4" id="roomSelect" hidden><label for="room" class="form-label">Room</label><select class="form-select" id="room" name="room"><option value="">Select Room</option><?php foreach ($rooms as $room): ?><option value="<?= h($room) ?>"><?= h($room) ?></option><?php endforeach; ?></select></div>
+                        <div class="col-md-4" id="groundSelect" hidden><label for="ground" class="form-label">Ground</label><select class="form-select" id="ground" name="ground"><option value="">Select Ground</option><?php foreach ($grounds as $ground): ?><option value="<?= h($ground) ?>"><?= h($ground) ?></option><?php endforeach; ?></select></div>
+                        <div class="col-12" id="offcampusInput" hidden><label for="offcampusLocation" class="form-label">Off-campus Location</label><input type="text" class="form-control" id="offcampusLocation" name="offcampusLocation"></div>
+                        <div class="col-12"><h5>Sponsor Details</h5></div>
+                        <div class="col-md-6"><label for="sponsor" class="form-label">Sponsor Name</label><select class="form-select" id="sponsor" name="sponsor"><option value="">Select Sponsor</option><?php if ($sponsors instanceof mysqli_result): ?><?php while ($sponsor = $sponsors->fetch_assoc()): ?><option value="<?= h($sponsor['Sponsor_Name']) ?>" data-amount="<?= h($sponsor['Sponsor_Amount']) ?>"><?= h($sponsor['Sponsor_Name']) ?></option><?php endwhile; ?><?php endif; ?></select></div>
+                        <div class="col-md-6"><label for="sponsorAmount" class="form-label">Sponsor Amount</label><input type="text" class="form-control" id="sponsorAmount" name="sponsorAmount" readonly></div>
+                        <div class="col-12"><h5>Guest Details</h5></div>
+                        <div class="col-md-6"><label for="guest" class="form-label">Guest Name</label><select class="form-select" id="guest" name="guest"><option value="">Select Guest</option><?php if ($guests instanceof mysqli_result): ?><?php while ($guest = $guests->fetch_assoc()): ?><option value="<?= h($guest['Guest_Name']) ?>" data-amount="<?= h($guest['Payment']) ?>"><?= h($guest['Guest_Name']) ?></option><?php endwhile; ?><?php endif; ?></select></div>
+                        <div class="col-md-6"><label for="guestAmount" class="form-label">Guest Amount</label><input type="text" class="form-control" id="guestAmount" name="guestAmount" readonly></div>
+                        <div class="col-12"><label for="description" class="form-label">Event Description</label><textarea id="description" name="description" rows="4" class="form-control" placeholder="Describe objectives, schedule, and requirements..."></textarea></div>
+                    </div>
+                    <input type="hidden" name="status" value="Active">
+                    <div class="d-flex justify-content-end gap-2 mt-4"><button type="reset" class="btn btn-secondary">Reset</button><a href="show_proposal_form.php" class="btn btn-outline-secondary">Cancel</a><button type="submit" class="btn btn-primary">Save Draft</button></div>
+                </form>
+            </div>
+        </main>
+        <?php include_once 'footer.php'; ?>
+    </div>
+</div>
+<script>
+const locationSelect = document.getElementById('location');
+const incampusOptions = document.getElementById('incampusOptions');
+const incampusType = document.getElementById('incampusType');
+const roomSelect = document.getElementById('roomSelect');
+const groundSelect = document.getElementById('groundSelect');
+const offcampusInput = document.getElementById('offcampusInput');
+const offcampusLocation = document.getElementById('offcampusLocation');
+const roomInput = document.getElementById('room');
+const groundInput = document.getElementById('ground');
+const groupType = document.getElementById('groupType');
+const participantsDiv = document.getElementById('participantsDiv');
+const participantsInput = document.getElementById('participants');
+const sponsorSelect = document.getElementById('sponsor');
+const sponsorAmount = document.getElementById('sponsorAmount');
+const guestSelect = document.getElementById('guest');
+const guestAmount = document.getElementById('guestAmount');
+function updateLocationFields() { const isInCampus = locationSelect.value === 'incampus'; const isOffCampus = locationSelect.value === 'offcampus'; incampusOptions.hidden = !isInCampus; offcampusInput.hidden = !isOffCampus; if (!isInCampus) { incampusType.value = ''; roomSelect.hidden = true; groundSelect.hidden = true; roomInput.value = ''; groundInput.value = ''; } if (!isOffCampus) { offcampusLocation.value = ''; } }
+function updateCampusTypeFields() { roomSelect.hidden = incampusType.value !== 'room'; groundSelect.hidden = incampusType.value !== 'ground'; if (incampusType.value !== 'room') { roomInput.value = ''; } if (incampusType.value !== 'ground') { groundInput.value = ''; } }
+function updateParticipantFields() { const isGroup = groupType.value === 'group'; participantsDiv.hidden = !isGroup; participantsInput.required = isGroup; if (!isGroup) { participantsInput.value = ''; } }
+function populateAmount(select, targetInput) { const selected = select.options[select.selectedIndex]; targetInput.value = selected ? selected.getAttribute('data-amount') || '' : ''; }
+locationSelect.addEventListener('change', updateLocationFields); incampusType.addEventListener('change', updateCampusTypeFields); groupType.addEventListener('change', updateParticipantFields); sponsorSelect.addEventListener('change', () => populateAmount(sponsorSelect, sponsorAmount)); guestSelect.addEventListener('change', () => populateAmount(guestSelect, guestAmount)); updateLocationFields(); updateCampusTypeFields(); updateParticipantFields();
 </script>
-</body>
-</html>
-
-

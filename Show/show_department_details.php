@@ -8,7 +8,7 @@
 <body>
 <?php
 include 'db.php';
-include_once("header.php");
+include_once("./header.php");
 ?>
 <div id="layoutSidenav">
     <?php include_once("sidebar.php"); ?>
@@ -77,20 +77,8 @@ include_once("header.php");
             <div class="modal-body">
                 <form id="addEventForm" method="POST">
                     <div class="mb-3">
-                    <label for="dept_name" class="form-label">Department Name</label>
-                    <select class="form-select" id="dept_name" name="dept_name" required>
-                    <option value="">Select Post</option>
-                    <?php
-                        $sql = "SELECT * FROM Department";
-                        $result = $conn->query($sql);
-                        if ($result->num_rows > 0) {
-                            while ($row = $result->fetch_assoc()) {
-                                $dept = $row["Department"];
-                                echo "<option value=\"$dept\">$dept</option>";
-                            }
-                        }
-                    ?>
-                    </select>
+                        <label for="dept_name" class="form-label">Department Name</label>
+                        <input type="text" class="form-control" id="dept_name" name="dept_name" required>
                         <label for="hodName" class="form-label">Hod Name</label>
                         <input type="text" class="form-control" id="hodName" name="hodName" required>
                     </div>
