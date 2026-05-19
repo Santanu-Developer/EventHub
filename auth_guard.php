@@ -5,7 +5,8 @@ if (PHP_SAPI === 'cli') {
 
 require_once __DIR__ . '/auth.php';
 
-$currentScript = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+$scriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+$currentScript = basename($scriptName);
 $publicScripts = ['login.php', 'login_process.php'];
 $commonScripts = [
     'index.php',
@@ -23,6 +24,10 @@ $commonScripts = [
     'view_remarks.php',
 ];
 $permissionScripts = ['permission.php', 'process_permission.php'];
+
+if (str_contains($scriptName, '/api/')) {
+    return;
+}
 
 if (in_array($currentScript, $publicScripts, true)) {
     return;

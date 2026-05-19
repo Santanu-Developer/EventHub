@@ -43,17 +43,25 @@ include_once("./header.php");
                                 
                                 if ($result->num_rows > 0) {
                                 while ($row = $result->fetch_assoc()) {
+                                    $guestName = htmlspecialchars((string) ($row["Guest_Name"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                    $designation = htmlspecialchars((string) ($row["Designation"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                    $organization = htmlspecialchars((string) ($row["Organization"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                    $department = htmlspecialchars((string) ($row["Dept"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                    $qualification = htmlspecialchars((string) ($row["Qualification"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                    $contact = (string) ($row["Contact"] ?? '');
+                                    $contactDisplay = htmlspecialchars($contact, ENT_QUOTES, 'UTF-8');
+                                    $email = htmlspecialchars((string) ($row["Email"] ?? ''), ENT_QUOTES, 'UTF-8');
                                     echo "<tr>";
-                                    echo "<td>" . htmlspecialchars($row["Guest_Name"]) . "</td>";
-                                    echo "<td>" . htmlspecialchars($row["Designation"]) . "</td>";
-                                    echo "<td>" . htmlspecialchars($row["Organization"]) . "</td>";
-                                    echo "<td>" . htmlspecialchars($row["Dept"]) . "</td>";
-                                    echo "<td>" . htmlspecialchars($row["Qualification"]) . "</td>";
-                                    echo "<td>" . htmlspecialchars($row["Contact"]) . "</td>";
-                                    echo "<td>" . htmlspecialchars($row["Email"]) . "</td>";
+                                    echo "<td>" . $guestName . "</td>";
+                                    echo "<td>" . $designation . "</td>";
+                                    echo "<td>" . $organization . "</td>";
+                                    echo "<td>" . $department . "</td>";
+                                    echo "<td>" . $qualification . "</td>";
+                                    echo "<td>" . $contactDisplay . "</td>";
+                                    echo "<td>" . $email . "</td>";
                                     echo "<td>
-                                            <a href='edit_guest.php?Guest_Name=" . urlencode($row["Guest_Name"]) . "' class='btn btn-secondary'>Edit</a>
-                                            <a href='delete_guest_details.php?Guest_Name=" . urlencode($row["Guest_Name"]) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this guest?');\">Delete</a>
+                                            <a href='edit_guest.php?Contact=" . urlencode($contact) . "' class='btn btn-secondary'>Edit</a>
+                                            <a href='delete_guest_details.php?Contact=" . urlencode($contact) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this guest?');\">Delete</a>
                                           </td>";
                                     echo "</tr>";
                                 }

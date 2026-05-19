@@ -1,2 +1,9 @@
 /vendor/
 /notification_logs/
+/_archive_unused/
+/uploads/
+
+.env
+node_modules/
+
+*.log

@@ -1,6 +1,6 @@
 <!-- JavaScript Files -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/scripts.js"></script>
+<script src="js/scripts.js?v=20260405b"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js"></script>
 <script src="assets/demo/chart-area-demo.js"></script>
 <script src="assets/demo/chart-bar-demo.js"></script>
@@ -23,9 +23,11 @@
             }, idleTimeoutSeconds * 1000);
         }
 
-        ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach(function (eventName) {
-            document.addEventListener(eventName, startIdleTimer, { passive: true });
-        });
+        ['click', 'mousemove', 'mousedown', 'keypress',
+            'scroll', 'touchstart', 'input',
+            'change', 'keydown'].forEach(function (eventName) {
+                document.addEventListener(eventName, startIdleTimer, { passive: true });
+            });
         startIdleTimer();
 
         const backButton = document.getElementById("pageBackButton");
@@ -40,5 +42,53 @@
         }
     });
 </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const sidebar = document.querySelector(".sidebar");
+        const mainContent = document.querySelector(".main-content");
+
+        document.addEventListener("click", function (e) {
+
+            const clickedInsideSidebar = sidebar.contains(e.target);
+
+            if (!clickedInsideSidebar) {
+                sidebar.classList.add("closed");
+
+                if (mainContent) {
+                    mainContent.classList.add("full");
+                }
+            }
+        });
+
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const sidebar = document.querySelector("#layoutSidenav_nav");
+
+        document.getElementById("menuToggle").addEventListener("click", function (e) {
+
+            e.stopPropagation();
+
+            sidebar.classList.toggle("closed");
+        });
+
+        document.addEventListener("click", function (e) {
+
+            const insideSidebar = sidebar.contains(e.target);
+
+            if (!insideSidebar) {
+                sidebar.classList.add("closed");
+            }
+        });
+
+    });
+</script>
 </body>
+<script src="js/voice-assistant.js"></script>
+<script src="js/command-handler.js"></script>
+<script src="js/form-automation.js"></script>
+
 </html>

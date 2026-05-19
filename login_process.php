@@ -10,7 +10,7 @@ $password = (string) ($_POST['password'] ?? '');
 $redirect = trim((string) ($_POST['redirect'] ?? 'show_dashboard_details.php'));
 $errorRedirect = 'Location: login.php?error=invalid' . ($role !== '' ? '&role=' . urlencode($role) : '');
 if ($role === '' || $username === '' || $password === '') { header($errorRedirect); exit; }
-$stmt = $conn->prepare('SELECT User_name, Pass, Role, Status, Dept, Email, Contact FROM Users WHERE User_name = ? AND Role = ? LIMIT 1');
+$stmt = $conn->prepare('SELECT User_name, Pass, Role, Status, Dept FROM Users WHERE User_name = ? AND Role = ? LIMIT 1');
 if (!$stmt) { header($errorRedirect); exit; }
 $stmt->bind_param('ss', $username, $role);
 $stmt->execute();

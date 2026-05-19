@@ -4,5 +4,5 @@ RewriteEngine On
 RewriteRule ^(index|charts|layout-sidenav-light|layout-static|tables|password|register)\.html$ /Test_extracted/Test/index.php [R=302,L,NC]
 
 <IfModule mod_php.c>
-    php_value auto_prepend_file "D:/xampp/htdocs/Test_extracted/Test/auth_guard.php"
+    php_value auto_prepend_file "C:/xampp/htdocs/EventHub/Test/auth_guard.php"
 </IfModule>

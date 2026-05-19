@@ -34,10 +34,13 @@ include_once("./header.php");
 
                                 if ($result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
-                                        $sponsor_name = htmlspecialchars($row["Sponsor_Name"]);
-                                        $event_name = htmlspecialchars($row["Event_Name"]);
-                                        $payment = htmlspecialchars($row["Sponsor_Amount"]);
-                                        $payment_date = htmlspecialchars($row["Date"]);
+                                        $sponsorNameRaw = (string) ($row["Sponsor_Name"] ?? '');
+                                        $eventNameRaw = (string) ($row["Event_Name"] ?? '');
+                                        $dateRaw = (string) ($row["Date"] ?? '');
+                                        $sponsor_name = htmlspecialchars($sponsorNameRaw, ENT_QUOTES, 'UTF-8');
+                                        $event_name = htmlspecialchars($eventNameRaw, ENT_QUOTES, 'UTF-8');
+                                        $payment = htmlspecialchars((string) ($row["Sponsor_Amount"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                        $payment_date = htmlspecialchars($dateRaw, ENT_QUOTES, 'UTF-8');
 
                                         echo "<tr>
                                                 <td>$sponsor_name</td>
@@ -45,8 +48,8 @@ include_once("./header.php");
                                                 <td>$payment</td>
                                                 <td>$payment_date</td>
                                                 <td>
-                                                    <a href='edit_sponsor_payment.php?Sponsor_Name=" . urlencode($sponsor_name) . "' class='btn btn-secondary'>Edit</a>
-                                                    <a href='delete_sponsor_payment.php?Sponsor_Name=" . urlencode($sponsor_name) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this record?');\">Delete</a>
+                                                    <a href='edit_sponsor_payment.php?Sponsor_Name=" . urlencode($sponsorNameRaw) . "&Event_Name=" . urlencode($eventNameRaw) . "&Date=" . urlencode($dateRaw) . "' class='btn btn-secondary'>Edit</a>
+                                                    <a href='delete_sponsor_payment.php?Sponsor_Name=" . urlencode($sponsorNameRaw) . "&Event_Name=" . urlencode($eventNameRaw) . "&Date=" . urlencode($dateRaw) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this record?');\">Delete</a>
                                                 </td>
                                               </tr>";
                                     }

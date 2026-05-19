@@ -1,6 +1,9 @@
 <?php
 include 'db.php';
 include_once("./header.php");
+
+$statusMessage = trim((string) ($_GET['message'] ?? ''));
+$statusType = trim((string) ($_GET['type'] ?? 'success'));
 ?>
 <div id="layoutSidenav">
     <?php include_once("sidebar.php"); ?>
@@ -8,6 +11,12 @@ include_once("./header.php");
         <main>
             <div class="container mt-4">
                 <h2 class="mb-4">Media Details</h2>
+                <?php if ($statusMessage !== ''): ?>
+                    <div class="alert alert-<?= $statusType === 'danger' ? 'danger' : 'success' ?> alert-dismissible fade show" role="alert">
+                        <?= htmlspecialchars($statusMessage, ENT_QUOTES, 'UTF-8') ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <?php endif; ?>
                 <button class="btn btn-outline-secondary mb-3" data-bs-toggle="modal" data-bs-target="#addEventModal">Add Media</button>
                 <div class="card mb-4">
                     <div class="card-header">
@@ -31,17 +40,18 @@ include_once("./header.php");
                                 
                                 if ($result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
-                                        $media_type = htmlspecialchars($row["Media_Type"]);
-                                        $details = htmlspecialchars($row["Details"]);
-                                        $status = htmlspecialchars($row["Status"]);
+                                        $mediaTypeRaw = (string) ($row["Media_Type"] ?? '');
+                                        $media_type = htmlspecialchars($mediaTypeRaw, ENT_QUOTES, 'UTF-8');
+                                        $details = htmlspecialchars((string) ($row["Details"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                        $status = htmlspecialchars((string) ($row["Status"] ?? ''), ENT_QUOTES, 'UTF-8');
     
                                         echo "<tr>
                                                 <td>$media_type</td>
                                                 <td>$details</td>
                                                 <td>$status</td>
                                                 <td>
-                                                    <a href='edit_media_details.php?Media_Type=" . urlencode($media_type) . "' class='btn btn-secondary'>Edit</a>
-                                                    <a href='delete_media_details.php?Media_Type=" . urlencode($media_type) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this record?');\">Delete</a>
+                                                    <a href='edit_media_details.php?Media_Type=" . urlencode($mediaTypeRaw) . "' class='btn btn-secondary'>Edit</a>
+                                                    <a href='delete_media_details.php?Media_Type=" . urlencode($mediaTypeRaw) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this record?');\">Delete</a>
                                                 </td>
                                               </tr>";
                                     }

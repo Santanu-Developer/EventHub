@@ -32,13 +32,16 @@ include_once("includes/header.php");
                                 
                                 if ($result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
+                                        $guestName = (string) ($row["Guest_Name"] ?? '');
+                                        $payment = (string) ($row["Payment"] ?? '');
+                                        $status = (string) ($row["Status"] ?? '');
                                         echo "<tr>";
-                                        echo "<td>" . htmlspecialchars($row["Guest_Name"]) . "</td>";
-                                        echo "<td>" . htmlspecialchars($row["Payment"]) . "</td>";
-                                        echo "<td>" . htmlspecialchars($row["Status"]) . "</td>";
+                                        echo "<td>" . htmlspecialchars($guestName, ENT_QUOTES, 'UTF-8') . "</td>";
+                                        echo "<td>" . htmlspecialchars($payment, ENT_QUOTES, 'UTF-8') . "</td>";
+                                        echo "<td>" . htmlspecialchars($status, ENT_QUOTES, 'UTF-8') . "</td>";
                                         echo "<td>
-                                                <a href='edit_guest.php?id=" . urlencode($row["id"]) . "' class='btn btn-secondary'>Edit</a>
-                                                <a href='delete_guest.php?id=" . urlencode($row["id"]) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure?');\">Delete</a>
+                                                <a href='edit_guest_payment.php?Guest_Name=" . urlencode($guestName) . "&Payment=" . urlencode($payment) . "&Status=" . urlencode($status) . "' class='btn btn-secondary'>Edit</a>
+                                                <a href='delete_guest_payment.php?Guest_Name=" . urlencode($guestName) . "&Payment=" . urlencode($payment) . "&Status=" . urlencode($status) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure?');\">Delete</a>
                                               </td>";
                                         echo "</tr>";
                                     }

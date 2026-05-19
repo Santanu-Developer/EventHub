@@ -34,12 +34,13 @@ include_once("./header.php");
                                 
                                 if ($result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
-                                        $sponsor_name = htmlspecialchars($row["Name"]);
-                                        $organization = htmlspecialchars($row["Organization"]);
-                                        $all_status = htmlspecialchars($row["ALL_Status"]);
-                                        $contact1 = htmlspecialchars($row["Contact1"]);
-                                        $contact2 = htmlspecialchars($row["Contact2"]);
-                                        $email = htmlspecialchars($row["Email"]);
+                                        $id = (string) ($row["Id"] ?? '');
+                                        $sponsor_name = htmlspecialchars((string) ($row["Name"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                        $organization = htmlspecialchars((string) ($row["Organization"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                        $all_status = htmlspecialchars((string) ($row["ALL_Status"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                        $contact1 = htmlspecialchars((string) ($row["Contact1"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                        $contact2 = htmlspecialchars((string) ($row["Contact2"] ?? ''), ENT_QUOTES, 'UTF-8');
+                                        $email = htmlspecialchars((string) ($row["Email"] ?? ''), ENT_QUOTES, 'UTF-8');
     
                                         echo "<tr>
                                                 <td>$sponsor_name</td>
@@ -49,8 +50,8 @@ include_once("./header.php");
                                                 <td>$contact2</td>
                                                 <td>$email</td>
                                                 <td>
-                                                    <a href='edit_sponsor_details.php?Name=" . urlencode($sponsor_name) . "' class='btn btn-secondary'>Edit</a>
-                                                    <a href='delete_sponsor_details.php?Name=" . urlencode($sponsor_name) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this record?');\">Delete</a>
+                                                    <a href='edit_sponsor_details.php?Id=" . urlencode($id) . "' class='btn btn-secondary'>Edit</a>
+                                                    <a href='delete_sponsor_details.php?Id=" . urlencode($id) . "' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this record?');\">Delete</a>
                                                 </td>
                                               </tr>";
                                     }
