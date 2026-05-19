@@ -7,7 +7,7 @@ if (PHP_SAPI !== 'cli' && !defined('AUTH_BYPASS')) {
 
 $servername = getenv('DB_HOST') ?: 'localhost';
 $username = getenv('DB_USER') ?: 'root';
-$password = getenv('DB_PASS') ?: 'Vector@159823';
+$password = getenv('DB_PASS') ?: '';
 $dbname = getenv('DB_NAME') ?: 'event';
 
 $conn = new mysqli($servername, $username, $password, $dbname);
